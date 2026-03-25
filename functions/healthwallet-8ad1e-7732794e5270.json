@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "healthwallet-8ad1e",
+  "private_key_id": "7732794e5270e861edfbd1f51108c95a868f06db",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC4aLALiJbDTUaO\nKV8aquM59NDgeBpLnELIjQlWu5dcFD8K3bA3LWceMge2nSTXS0cD4ddvDbmWh8lj\nNIlV2zBrB9nxS5MzrhHVCUpp8pH9OD5lZ/g2X8ZEw8rDv0UKR64vkFf77XKJ83xN\n09v9HcGx2TuZDNSuArs9HM/JxoQbNhlKLP5R1CImfIZbuIkY32ntoWEJwASaSY1h\nHj3xYSuesvp+MlfYc3X88asfmCQK0LqW71jvhQtvvK+hGF/0Vca4ByYI//lNL+oy\nD+zb43Mdi+tlTjj6bxxSwOI1NRTJyR10FFxmxYenahAkA2gAQ3uDbC5V6w5yQ7gW\nMwIza74jAgMBAAECggEACRvZWkXTFe7gEHntrIO1Y/Gk9vl9FFqxwnXo+K5HxzC+\n08VohLPgQecRvMzypWnJUQvw7WzdoRha87oEG0gPklyEa5KilkJqYhNVPXonCOgk\nI4kpAwfkY2rSaKyEIgJcEcBiVYYrNVzgDnjBBzXW5qHcJkQH0K0/h2tqvho+q0NW\nwzSiLFPRM1aprkkDVFiqOPk/cNKzRqNKlE1Xh/4QI+pIzypdtWq6xoSl/XdgZ4Dd\nfrrliaSAZ4RzCKeqaa1yJODxGUPrBmCxCt41+8TQG5kY7o8ujFu28VzhWBvGHhRa\ngH43L9fWvtF/wHrLuyUPG8NQ4v0jLqsTzVMrf0544QKBgQDvItk26Sqz2VLOFdBo\nKh57y8DIDv59Ne3BGvJ6GwnWVKNJIfnUIWKpEB2ql8YlMnBEI8F0gkblIeweoXBb\n3kmQFNIo6r6RNpmrF0kXP3/dvu0QWfbEMZceleOTt/jilc2vRMhn1hrluKeiBJBn\n3vXPrI2gCuu1z8icr2w/5WBiAwKBgQDFadfQqhpAaJ10PaCd4RzN5UpB2jqpJXGl\nlSqa6ZpsXqDhwxeIx8G3ilMw2nvzrYhpgzcLaSq+nQoiOTz8qjR0IyQRLOJeAiCQ\n/SChSXLXwJzWMdvHA1EexkanNNOh6tIkt4zT1XqEg9yMQSx4MZWdiicxi7lHmEWj\nGZGXO9GJYQKBgQCE2g5kxCrWGcE3/sR2ahffXLXwLuxRMXmxkz/seEMB0KmaQobh\nw95k4DArCwCov5nBMUATcyDhwPPFnJioYRjrM7YBx1Axqmy6sUgI410tGxnmwKQo\nIQi8lDcHZOifMOxBF+xiS39L6kcu6mwzWJmlU06nAAotSo9ABPEVml/ucwKBgF/4\nWIaEa0aslP8Rhqe57DrcIQFqieH45grNPW0Z64yLZELciPBhy/biNBcn3+JSlmJU\n+8l8Ut9fkLGaid97Dwz2mG4RF+sDtblGlTpTbpUceiJXErTpE+KWGXrn34pzkb1v\nzfKdcXZCdFFqzaeQ019G7k7T0jrP9+qWX4TZ+7+BAoGBALFBa49oDPXNbiivP+CK\nXlGBEReDrlOs9uMh+Z7ZXsiW5Ly1oIWTVPdpDQ1LAvf/R6/7abav+oJihb7dIX5G\n2ABqJqHuUYjkvuWeChAIX8FnVb45eXhZNApQD2Mzw/yFogSzoDDIoIv4vksP68pV\nTpXc4TPd6Ua5HbJ+HFmUAUfg\n-----END PRIVATE KEY-----\n",
+  "client_email": "document-ai-service@healthwallet-8ad1e.iam.gserviceaccount.com",
+  "client_id": "109783510253051677933",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/document-ai-service%40healthwallet-8ad1e.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
