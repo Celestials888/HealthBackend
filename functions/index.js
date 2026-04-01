@@ -1,14 +1,28 @@
 const { onObjectFinalized } = require("firebase-functions/v2/storage");
+const functions = require("firebase-functions/v1"); // Use v1 for Auth
 const admin = require("firebase-admin");
 const { GoogleGenAI } = require("@google/genai"); 
+const { logger } = require("firebase-functions");
 
 admin.initializeApp();
 
-// 1. Initialize with vertexai: true for Google Cloud environment
+//// 1. Initialize with vertexai: true for Google Cloud environment
 const ai = new GoogleGenAI({ 
     vertexai: true, 
     project: 'healthwallet-8ad1e', 
     location: 'us-central1' 
+});
+
+/**
+ * 1. TRIGGER: On New User Registration
+ * Automatically creates a user profile in the Realtime Database.
+ */
+// Use the classic v1 syntax for the user trigger
+exports.initializeUserAccount = functions.auth.user().onCreate(async (user) => {
+    const uid = user.uid;
+    return admin.database().ref(`users/${uid}`).set({
+        profile: { email: user.email, createdAt: admin.database.ServerValue.TIMESTAMP }
+    });
 });
 
 exports.handleHealthStorageTrigger = onObjectFinalized({ 
@@ -20,6 +34,19 @@ exports.handleHealthStorageTrigger = onObjectFinalized({
     const filePath = event.data.name;
 
     if (!filePath.endsWith(".pdf")) return null;
+	
+	// 1. Extract the UID from the path
+    const pathSegments = filePath.split('/');
+	// Safety check: ensure path is users/UID/filename
+    if (pathSegments.length < 3 || pathSegments[0] !== 'users') {
+        console.error("Invalid path structure:", filePath);
+        return null;
+    }
+    if (pathSegments[0] !== 'users' || pathSegments.length < 3) {
+        console.log("Not a user upload, skipping.");
+        return;
+    }
+    const uid = pathSegments[1];
 
     try {
         const response = await ai.models.generateContent({
@@ -66,7 +93,7 @@ exports.handleHealthStorageTrigger = onObjectFinalized({
 
         // Update: Saving to a structured path in Firebase
         const db = admin.database();
-        await db.ref("healthReports").push({
+        await db.ref(`users/${uid}/healthReports`).push({
             ...healthData,
             sourceFile: filePath,
             processedAt: admin.database.ServerValue.TIMESTAMP
