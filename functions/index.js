@@ -35,6 +35,8 @@ exports.handleHealthStorageTrigger = onObjectFinalized({
 
     if (!filePath.endsWith(".pdf")) return null;
 	
+	const fileHash = event.data.md5Hash;
+	
 	// 1. Extract the UID from the path
     const pathSegments = filePath.split('/');
 	// Safety check: ensure path is users/UID/filename
@@ -47,6 +49,14 @@ exports.handleHealthStorageTrigger = onObjectFinalized({
         return;
     }
     const uid = pathSegments[1];
+
+
+	const existingHashes = await admin.database().ref(`users/${uid}/uploadedHashes/${fileHash}`).get();
+	if (existingHashes.exists()) {
+        console.log("Duplicate file detected by backend. Deleting...");
+        await admin.storage().bucket(event.data.bucket).file(event.data.name).delete();
+        return null;
+    }
 
     try {
         const response = await ai.models.generateContent({
