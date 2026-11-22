@@ -1,6 +1,10 @@
 {
   "rules": {
-    ".read": "now < 1774809000000",  // 2026-3-30
-    ".write": "now < 1774809000000",  // 2026-3-30
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
   }
 }
