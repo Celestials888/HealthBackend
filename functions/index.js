@@ -105,20 +105,34 @@ async function resolveDiscountForOrder(uid, rawPromoCode, nowMs = Date.now()) {
     return { promoCode: code, promoType: type, discountPercent };
 }
 
-async function activateSubscriptionFromOrder(orderId, paymentId, nowMs = Date.now()) {
+async function resolveOrderUid(orderId, explicitUid = "") {
+    if (explicitUid) return explicitUid;
     const db = admin.database();
-    const orderRef = db.ref(`paymentOrders/${orderId}`);
+    const indexSnap = await db.ref(`orderIndex/${orderId}`).get();
+    if (indexSnap.exists() && indexSnap.val()) {
+        return String(indexSnap.val());
+    }
+    return "";
+}
+
+async function activateSubscriptionFromOrder(orderId, paymentId, explicitUid = "", nowMs = Date.now()) {
+    const db = admin.database();
+    const uid = await resolveOrderUid(orderId, explicitUid);
+    if (!uid) {
+        throw new Error(`Uid for order ${orderId} not found`);
+    }
+
+    const orderRef = db.ref(`users/${uid}/paymentOrders/${orderId}`);
     const orderSnap = await orderRef.get();
     if (!orderSnap.exists()) {
-        throw new Error(`Order ${orderId} not found`);
+        throw new Error(`Order ${orderId} not found under user ${uid}`);
     }
 
     const order = orderSnap.val();
-    const uid = order.uid;
     const plan = String(order.plan || "").toUpperCase();
     const cycle = String(order.cycle || "MONTHLY").toUpperCase();
     const cfg = PLAN_CONFIG[plan];
-    if (!uid || !cfg) {
+    if (!cfg) {
         throw new Error(`Invalid order payload for ${orderId}`);
     }
 
@@ -288,7 +302,8 @@ exports.createSubscriptionOrder = onCall(
             }
         });
 
-        await admin.database().ref(`paymentOrders/${rpOrder.id}`).set({
+        const db = admin.database();
+        await db.ref(`users/${uid}/paymentOrders/${rpOrder.id}`).set({
             uid,
             plan,
             cycle,
@@ -301,6 +316,7 @@ exports.createSubscriptionOrder = onCall(
             status: "CREATED",
             createdAt: nowMs
         });
+        await db.ref(`orderIndex/${rpOrder.id}`).set(uid);
 
         return {
             keyId,
@@ -330,7 +346,7 @@ exports.verifySubscriptionPayment = onCall(
             throw new HttpsError("invalid-argument", "Missing payment verification fields.");
         }
 
-        const orderSnap = await admin.database().ref(`paymentOrders/${orderId}`).get();
+        const orderSnap = await admin.database().ref(`users/${uid}/paymentOrders/${orderId}`).get();
         if (!orderSnap.exists() || orderSnap.val().uid !== uid) {
             throw new HttpsError("permission-denied", "Order does not belong to this user.");
         }
@@ -346,7 +362,7 @@ exports.verifySubscriptionPayment = onCall(
             throw new HttpsError("invalid-argument", "Invalid payment signature.");
         }
 
-        await activateSubscriptionFromOrder(orderId, paymentId);
+        await activateSubscriptionFromOrder(orderId, paymentId, uid);
         return { verified: true, orderId, paymentId };
     }
 );
@@ -385,10 +401,11 @@ exports.razorpayWebhook = onRequest(
             const orderEntity = payload.payload?.order?.entity || {};
             const orderId = paymentEntity.order_id || orderEntity.id;
             const paymentId = paymentEntity.id || "";
+            const notesUid = paymentEntity.notes?.uid || orderEntity.notes?.uid || "";
 
             if (orderId) {
                 try {
-                    await activateSubscriptionFromOrder(orderId, paymentId);
+                    await activateSubscriptionFromOrder(orderId, paymentId, notesUid);
                 } catch (err) {
                     console.error("Webhook order activation failed:", err);
                     res.status(500).send("Activation error");
